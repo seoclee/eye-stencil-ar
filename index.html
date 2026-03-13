@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Tool Making - AR Stencil</title>
+    <!-- Google Fonts for Tamiya/Modular Aesthetic -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- MediaPipe Vision Tasks -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/vision_bundle.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div id="ui-container">
+        <!-- Background Grid -->
+        <div class="grid-overlay"></div>
+
+        <!-- Ambient Music (Hidden) -->
+        <audio id="ambient-audio" src="ambient.mp3" loop></audio>
+
+        <!-- Camera Feed (Hidden, used for processing) -->
+        <video id="webcam" autoplay playsinline></video>
+
+        <!-- Canvas for Drawing ("Connected Rooting" and "Words") -->
+        <canvas id="output_canvas"></canvas>
+
+        <!-- HUD Elements -->
+        <div class="hud target-crosshair top-left"></div>
+        <div class="hud target-crosshair top-right"></div>
+        <div class="hud target-crosshair bottom-left"></div>
+        <div class="hud target-crosshair bottom-right"></div>
+
+        <div class="hud readout top-left-text">
+            <span>SYS.INIT // AWAITING NEURAL LINK</span>
+            <span id="status-text" class="status-warning">OFFLINE</span>
+        </div>
+        
+        <div class="hud readout bottom-right-text text-right">
+            <span>STENCIL: ACTIVE_TOOL_MAKER_V1</span>
+            <span>INSPIRATION: GUNDAM_ROOTS</span>
+        </div>
+
+        <div id="data-stream" class="hud readout side-stream right-stream">
+            <!-- Dynamic coordinate data goes here -->
+        </div>
+
+        <div id="vibe-stream" class="hud readout side-stream left-stream">
+            <!-- Dynamic funny/inspiration words go here -->
+        </div>
+
+        <!-- Control UI -->
+        <div class="controls-overlay">
+            <button id="startButton" class="mecha-btn">ACTIVATE SENSORS</button>
+            <button id="downloadButton" class="mecha-btn action-btn hidden">DOWNLOAD PIECE</button>
+            <button id="clearButton" class="mecha-btn danger-btn hidden">PURGE CANVAS</button>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

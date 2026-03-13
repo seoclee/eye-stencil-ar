@@ -1,0 +1,176 @@
+:root {
+    --bg-color: #000000;
+    --hud-neon-orange: #ff0000;
+    --tamiya-green: #ff0000; /* Reassigned to raw red */
+    --hud-dim-blue: rgba(255, 0, 0, 0.4);
+    --hud-danger-red: #ff0000;
+    --font-stack: 'JetBrains Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-color);
+    overflow: hidden;
+    font-family: var(--font-stack);
+    font-weight: 700;
+    color: var(--tamiya-green);
+    user-select: none;
+}
+
+#ui-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Hidden Video element for MediaPipe processing */
+#webcam {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.15; /* Dimmed background visibility */
+    z-index: 1;
+    transform: scaleX(-1); /* Mirror camera */
+}
+
+/* Drawing Surface */
+#output_canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none; /* Let clicks pass through */
+    transform: scaleX(-1); /* Important for AR coords to match mirror */
+}
+
+/* HUD Grid & Scanlines */
+/* Empty Overlay for now (Grid Removed) */
+.grid-overlay {
+    display: none;
+}
+
+/* Corner Crosshairs */
+.target-crosshair {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    z-index: 10;
+    pointer-events: none;
+}
+.target-crosshair::before, .target-crosshair::after {
+    content: '';
+    position: absolute;
+    background: var(--hud-neon-orange);
+}
+
+.top-left { top: 20px; left: 20px; border-top: 2px solid var(--tamiya-green); border-left: 2px solid var(--tamiya-green); }
+.top-right { top: 20px; right: 20px; border-top: 2px solid var(--tamiya-green); border-right: 2px solid var(--tamiya-green); }
+.bottom-left { bottom: 20px; left: 20px; border-bottom: 2px solid var(--tamiya-green); border-left: 2px solid var(--tamiya-green); }
+.bottom-right { bottom: 20px; right: 20px; border-bottom: 2px solid var(--tamiya-green); border-right: 2px solid var(--tamiya-green); }
+
+/* HUD Text Info */
+.readout {
+    position: absolute;
+    z-index: 10;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-shadow: none; /* Raw terminal text, no glow */
+    pointer-events: none;
+}
+.readout span {
+    display: block;
+    margin-bottom: 5px;
+}
+.text-right {
+    text-align: right;
+}
+.top-left-text { top: 30px; left: 70px; }
+.bottom-right-text { bottom: 30px; right: 70px; }
+.side-stream { 
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    opacity: 0.9;
+    max-height: 70vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+.right-stream { 
+    right: 30px; 
+    text-align: right;
+}
+.left-stream { 
+    left: 30px; 
+    text-align: left;
+}
+.side-stream span {
+    margin-bottom: 2px;
+    opacity: 0.8;
+}
+
+.status-warning { color: var(--hud-danger-red); text-shadow: 0 0 5px var(--hud-danger-red); animation: blink 1s step-end infinite; }
+.status-ok { color: var(--tamiya-green); }
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* Controls */
+.controls-overlay {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    gap: 20px;
+}
+.mecha-btn {
+    background: transparent;
+    border: 1px solid var(--tamiya-green);
+    color: var(--tamiya-green);
+    font-family: var(--font-stack);
+    font-size: 12px;
+    padding: 8px 16px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.1s ease;
+}
+.mecha-btn:hover {
+    background: var(--tamiya-green);
+    color: #000;
+}
+.action-btn {
+    border-color: var(--tamiya-green);
+    color: var(--tamiya-green);
+    background: transparent;
+}
+.action-btn:hover {
+    background: var(--tamiya-green);
+    color: #000;
+}
+.danger-btn {
+    border-color: var(--tamiya-green);
+    color: var(--tamiya-green);
+    background: transparent;
+}
+.danger-btn:hover {
+    background: var(--tamiya-green);
+    color: #000;
+}
+
+.hidden { display: none !important; }
